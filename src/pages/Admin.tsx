@@ -20,6 +20,7 @@ import {
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { openQuotationApp } from "@/lib/quotations";
+import { getEmployeeVerificationUrl } from "@/lib/employeeVerification";
 
 // Icon map for dynamic icon selection
 const iconMap: Record<string, React.ElementType> = {
@@ -329,10 +330,7 @@ const Admin = () => {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
-    // Preview links are private, so phones scanning the card could not open them — always use the public site.
-    const host = window.location.hostname;
-    const publicOrigin = /id-preview|lovableproject|localhost/.test(host) ? "https://triple-a-tech-solutions.lovable.app" : window.location.origin;
-    const verifyUrl = `${publicOrigin}/verify/${encodeURIComponent(emp.qr_code)}`;
+    const verifyUrl = getEmployeeVerificationUrl(import.meta.env.VITE_SUPABASE_URL, emp.qr_code);
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
     printWindow.document.write(`<!DOCTYPE html><html><head><title>Employee ID - ${esc(emp.name)}</title>
@@ -945,7 +943,7 @@ const Admin = () => {
                       </div>
                     </div>
                     <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground">
-                      <a className="underline hover:text-primary" href={`/verify/${encodeURIComponent(emp.qr_code)}`} target="_blank" rel="noreferrer">QR: {emp.qr_code.slice(0, 8)}... (test)</a>
+                      <a className="underline hover:text-primary" href={getEmployeeVerificationUrl(import.meta.env.VITE_SUPABASE_URL, emp.qr_code)} target="_blank" rel="noreferrer">QR: {emp.qr_code.slice(0, 8)}... (test)</a>
                       {emp.pos_ref && <span className="text-primary">Linked to POS</span>}
                       {emp.has_pos_access && <span>Till access</span>}
                       {emp.user_id

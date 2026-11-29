@@ -1,1 +1,1 @@
-Keep public employee QR verification routed through the service-only Edge Function and its database lookup, so released-record filtering remains server-side.
+Keep public employee QR verification on the `/verify/:qrCode` page through the service-only Edge Function and database lookup; configure the Vercel SPA rewrite so released-record filtering remains server-side.

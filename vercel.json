@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/verify/:qrCode",
+      "destination": "/index.html"
+    }
+  ]
+}

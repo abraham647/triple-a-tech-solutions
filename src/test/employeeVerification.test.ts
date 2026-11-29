@@ -14,8 +14,8 @@ describe("employee QR verification status", () => {
     expect(getEmployeeVerificationStatus({ is_active: false, released_at: "2026-01-01T00:00:00Z" })).toBe("not_found");
   });
 
-  it("creates a direct verification-service URL for QR codes", () => {
-    expect(getEmployeeVerificationUrl("https://backend.example/", "550e8400-e29b-41d4-a716-446655440000"))
-      .toBe("https://backend.example/functions/v1/verify-employee?qr_code=550e8400-e29b-41d4-a716-446655440000");
+  it("creates a public website verification URL for QR codes", () => {
+    expect(getEmployeeVerificationUrl("550e8400-e29b-41d4-a716-446655440000"))
+      .toBe("https://www.tripleatechsolutions.co.ke/verify/550e8400-e29b-41d4-a716-446655440000");
   });
 });

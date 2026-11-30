@@ -29,7 +29,10 @@ Deno.serve(async (req) => {
     );
 
     const { data, error } = await supabase
-      .rpc("verify_employee_qr", { _qr_code: qrCode })
+      .from("employees")
+      .select("id,name,role,job_title,department,photo_url,hired_at,is_active")
+      .eq("qr_code", qrCode)
+      .is("released_at", null)
       .maybeSingle();
 
     if (error) {

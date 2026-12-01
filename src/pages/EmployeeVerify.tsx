@@ -61,7 +61,7 @@ const EmployeeVerify = () => {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-6">
-          <img src="/favicon.ico" alt="Triple A Tech Solutions logo" className="w-24 h-24 object-contain mx-auto mb-2" />
+          <img src="/favicon.ico?employee-logo=1" alt="Triple A Tech Solutions logo" className="w-24 h-24 object-contain mx-auto mb-2" />
           <h1 className="font-display font-bold text-xl">Employee Verification</h1>
           <p className="text-muted-foreground text-sm">Triple A Tech Solutions</p>
         </div>

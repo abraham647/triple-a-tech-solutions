@@ -331,7 +331,7 @@ const Admin = () => {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     const verifyUrl = getEmployeeVerificationUrl(emp.qr_code);
-    const logoUrl = new URL("/favicon.ico", window.location.origin).toString();
+    const logoUrl = new URL("/favicon.ico?employee-logo=1", window.location.origin).toString();
     const printWindow = window.open("", "_blank");
     if (!printWindow) return;
     printWindow.document.write(`<!DOCTYPE html><html><head><title>Employee ID - ${esc(emp.name)}</title>

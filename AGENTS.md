@@ -1,1 +1,2 @@
 Keep public employee QR verification on the `/verify/:qrCode` page through the service-only Edge Function and database lookup; configure the Vercel SPA rewrite so released-record filtering remains server-side.
+Generate immutable employee-facing IDs as sequential `T3A###S` codes from a database sequence; preserve internal UUIDs for relationships and QR lookup so existing records remain stable.

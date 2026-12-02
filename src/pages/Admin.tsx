@@ -193,7 +193,8 @@ const Admin = () => {
         suspended_at: null
       }).eq("id", item.id);
     } else {
-      await supabase.from("employees").insert({ name: item.name, role: item.role, phone: item.phone, email: item.email, photo_url: item.photo_url });
+      // The database trigger replaces this placeholder with the next permanent employee code.
+      await supabase.from("employees").insert({ name: item.name, role: item.role, phone: item.phone, email: item.email, photo_url: item.photo_url, employee_code: "T3A000S" });
     }
     toast({ title: "Saved!" }); setEditDialog(null); fetchEmployees();
   };
@@ -339,7 +340,7 @@ const Admin = () => {
       <div class="card"><div class="header"><div class="brand"><img src="${esc(logoUrl)}" alt="Triple A Tech Solutions logo" /><h2>Triple A Tech Solutions</h2></div><p>Security & Technology</p></div>
       <div class="body"><div class="photo">${emp.photo_url ? `<img src="${esc(emp.photo_url)}" />` : "👤"}</div>
       <div class="name">${esc(emp.name)}</div><div class="role">${esc(emp.role)}</div>
-      <div class="details">${emp.phone ? `📞 ${esc(emp.phone)}<br/>` : ""}${emp.email ? `✉️ ${esc(emp.email)}<br/>` : ""}Employee ID: <span class="employee-id">${esc(String(emp.id ?? ""))}</span></div>
+      <div class="details">${emp.phone ? `📞 ${esc(emp.phone)}<br/>` : ""}${emp.email ? `✉️ ${esc(emp.email)}<br/>` : ""}Employee ID: <span class="employee-id">${esc(String(emp.employee_code ?? ""))}</span></div>
       <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(verifyUrl)}" width="120" height="120" /></div></div>
       <div class="footer">Scan QR code to verify employee · ${new Date().getFullYear()}</div></div>
       <script>setTimeout(()=>window.print(),500)<\/script></body></html>`);
@@ -902,6 +903,7 @@ const Admin = () => {
                         <div className="min-w-0">
                           <p className="font-semibold text-sm truncate">{emp.name}</p>
                           <p className="text-xs text-muted-foreground">{[emp.job_title || emp.role, emp.department].filter(Boolean).join(" · ")}</p>
+                          <p className="mt-1 font-mono text-xs text-muted-foreground">ID: {emp.employee_code}</p>
                           <span className={`text-xs px-2 py-0.5 rounded-full ${
                             status === "active" ? "bg-primary/20 text-primary" :
                             status === "suspended" ? "bg-yellow-500/20 text-yellow-600" :

@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { getEmployeeVerificationStatus, getEmployeeVerificationUrl } from "@/lib/employeeVerification";
+import { getEmployeeVerificationStatus, getEmployeeVerificationUrl, isEmployeeCode } from "@/lib/employeeVerification";
+
+describe("employee IDs", () => {
+  it("accepts the requested T3A plus three digits and S format", () => {
+    expect(isEmployeeCode("T3A856S")).toBe(true);
+  });
+
+  it("rejects UUIDs and codes outside the requested format", () => {
+    expect(isEmployeeCode("550e8400-e29b-41d4-a716-446655440000")).toBe(false);
+    expect(isEmployeeCode("T3A85S")).toBe(false);
+  });
+});
 
 describe("employee QR verification status", () => {
   it("shows active records as active", () => {

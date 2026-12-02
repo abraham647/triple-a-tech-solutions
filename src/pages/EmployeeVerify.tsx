@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { CheckCircle, XCircle, User } from "lucide-react";
-import { getEmployeeVerificationStatus } from "@/lib/employeeVerification";
+import { getEmployeeVerificationStatus, isEmployeeCode } from "@/lib/employeeVerification";
 
 type VerifiedEmployee = {
-  id: string;
+  employee_code: string;
   name: string;
   role: string;
   job_title: string | null;
@@ -32,7 +32,7 @@ const EmployeeVerify = () => {
 
       if (err || !record) {
         setError("Employee not found.");
-      } else if (getEmployeeVerificationStatus(record) === "not_found") {
+      } else if (getEmployeeVerificationStatus(record) === "not_found" || !isEmployeeCode(record.employee_code)) {
         setError("Employee not found.");
       } else {
         setEmployee(record);
@@ -95,7 +95,7 @@ const EmployeeVerify = () => {
             <p className="text-primary font-medium">{employee.job_title || employee.role}</p>
             <dl className="mt-5 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 gap-y-2 border-t border-border pt-4 text-left text-sm">
               <dt className="text-muted-foreground">Employee ID</dt>
-              <dd className="min-w-0 break-all font-mono text-xs">{employee.id}</dd>
+              <dd className="min-w-0 break-all font-mono text-xs">{employee.employee_code}</dd>
               {employee.department && <>
                 <dt className="text-muted-foreground">Department</dt>
                 <dd className="min-w-0 break-words">{employee.department}</dd>

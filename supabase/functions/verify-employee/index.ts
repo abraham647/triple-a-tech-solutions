@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
 
     const { data, error } = await supabase
       .from("employees")
-      .select("id,name,role,job_title,department,photo_url,hired_at,is_active")
+      .select("id:employee_code,employee_code,name,role,job_title,department,photo_url,hired_at,is_active")
       .eq("qr_code", qrCode)
       .is("released_at", null)
       .maybeSingle();

@@ -26,6 +26,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content?: string | null
           created_at?: string
@@ -61,6 +62,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -93,6 +95,7 @@ export type Database = {
           recorded_by: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -126,6 +129,7 @@ export type Database = {
           created_at: string
           department: string | null
           email: string | null
+          employee_code: string
           has_pos_access: boolean
           hired_at: string
           id: string
@@ -143,10 +147,12 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department?: string | null
           email?: string | null
+          employee_code: string
           has_pos_access?: boolean
           hired_at?: string
           id?: string
@@ -168,6 +174,7 @@ export type Database = {
           created_at?: string
           department?: string | null
           email?: string | null
+          employee_code?: string
           has_pos_access?: boolean
           hired_at?: string
           id?: string
@@ -209,6 +216,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           checkout_request_id?: string | null
@@ -273,6 +281,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -310,6 +319,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -354,7 +364,7 @@ export type Database = {
           display_order: number
           id: string
           image_url: string | null
-          images: Json
+          images: NonNullable<Json>
           is_active: boolean
           name: string
           price: number
@@ -363,6 +373,7 @@ export type Database = {
           stock_status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           barcode?: string | null
           category?: string
@@ -372,7 +383,7 @@ export type Database = {
           display_order?: number
           id?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           is_active?: boolean
           name: string
           price?: number
@@ -390,7 +401,7 @@ export type Database = {
           display_order?: number
           id?: string
           image_url?: string | null
-          images?: Json
+          images?: NonNullable<Json>
           is_active?: boolean
           name?: string
           price?: number
@@ -410,6 +421,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -439,6 +451,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -474,6 +487,7 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           category?: string
@@ -511,6 +525,7 @@ export type Database = {
           role: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean
           content: string
@@ -540,6 +555,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -564,6 +580,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -602,6 +619,7 @@ export type Database = {
           created_at: string
           department: string | null
           email: string | null
+          employee_code: string
           has_pos_access: boolean
           hired_at: string
           id: string

@@ -36,6 +36,13 @@
       "when": 1794498423329,
       "tag": "0004_employee_qr_status_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796226762847,
+      "tag": "0005_add_permanent_employee_codes",
+      "breakpoints": true
     }
   ]
 }

@@ -214,6 +214,7 @@ export type Database = {
           result_desc: string | null
           source: string
           status: string
+          tracking_code: string
           updated_at: string
         }
         ComputedFields: never
@@ -236,6 +237,7 @@ export type Database = {
           result_desc?: string | null
           source?: string
           status?: string
+          tracking_code?: string
           updated_at?: string
         }
         Update: {
@@ -257,6 +259,7 @@ export type Database = {
           result_desc?: string | null
           source?: string
           status?: string
+          tracking_code?: string
           updated_at?: string
         }
         Relationships: [
@@ -347,6 +350,58 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "product_inquiries_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      product_reviews: {
+        Row: {
+          content: string
+          created_at: string
+          customer_name: string
+          id: string
+          is_approved: boolean
+          order_id: string
+          product_id: string
+          rating: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: string
+          created_at?: string
+          customer_name: string
+          id?: string
+          is_approved?: boolean
+          order_id: string
+          product_id: string
+          rating: number
+          title?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+          is_approved?: boolean
+          order_id?: string
+          product_id?: string
+          rating?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_reviews_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
@@ -473,6 +528,63 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      site_survey_requests: {
+        Row: {
+          assigned_employee_id: string | null
+          created_at: string
+          customer_email: string
+          customer_name: string
+          customer_phone: string
+          id: string
+          location: string
+          notes: string
+          preferred_date: string | null
+          premises_type: string
+          service: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_employee_id?: string | null
+          created_at?: string
+          customer_email?: string
+          customer_name: string
+          customer_phone: string
+          id?: string
+          location: string
+          notes?: string
+          preferred_date?: string | null
+          premises_type?: string
+          service: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_employee_id?: string | null
+          created_at?: string
+          customer_email?: string
+          customer_name?: string
+          customer_phone?: string
+          id?: string
+          location?: string
+          notes?: string
+          preferred_date?: string | null
+          premises_type?: string
+          service?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_survey_requests_assigned_employee_id_fkey"
+            columns: ["assigned_employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       team_members: {
         Row: {

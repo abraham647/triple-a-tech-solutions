@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { formatPrice, getGallery, stockLabel } from "@/components/ProductsSection";
 import { cart } from "@/hooks/useCart";
 import DeliveryInfo from "@/components/DeliveryInfo";
+import ProductReviews from "@/components/ProductReviews";
 import { toast } from "sonner";
 import { useProduct, useRelatedProducts } from "@/hooks/usePublicData";
 import { ChevronLeft, ChevronRight, Minus, Plus, Package, ShoppingCart, MessageSquare, Truck, ArrowLeft } from "lucide-react";
@@ -121,6 +122,8 @@ const ProductDetail = () => {
               </div>
             </div>
           )}
+
+          {product && <ProductReviews productId={product.id} />}
 
           {related && related.length > 0 && (
             <section className="mt-20">

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import BuyDialog from "@/components/BuyDialog";
 import DeliveryInfo from "@/components/DeliveryInfo";
+import DownloadQuoteButton from "@/components/DownloadQuoteButton";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/components/ProductsSection";
 import { cart, useCart } from "@/hooks/useCart";
@@ -63,6 +64,9 @@ const Cart = () => {
                 <div className="flex justify-between text-sm text-muted-foreground"><span>Items</span><span>{count}</span></div>
                 <div className="flex justify-between font-display font-bold text-lg mt-2"><span>Total</span><span className="text-primary">{formatPrice(total)}</span></div>
                 <Button className="w-full mt-5 h-11 rounded-xl glow-primary" onClick={() => setCheckout(true)}>Checkout</Button>
+                <div className="mt-3">
+                  <DownloadQuoteButton items={items.map(item => ({ name: item.name, quantity: item.quantity, unitPrice: item.price }))} />
+                </div>
                 <DeliveryInfo />
               </aside>
             </div>

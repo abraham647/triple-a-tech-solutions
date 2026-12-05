@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useServices } from "@/hooks/usePublicData";
+import { Button } from "@/components/ui/button";
+import SiteSurveyDialog from "@/components/SiteSurveyDialog";
 import {
   Camera, Bell, KeyRound, ShieldCheck, Monitor, Globe, Network, Lock,
   Cpu, ShieldAlert, Search, Siren, KeySquare, Skull, FlaskConical, Bug,
@@ -68,6 +70,7 @@ const ServiceCard = ({ icon, title, description, index }: { icon: string; title:
 
 const ServicesSection = () => {
   const { data } = useServices();
+  const [surveyOpen, setSurveyOpen] = useState(false);
   const physical = useMemo(
     () => (data && data.length > 0 ? data.filter(s => s.category === "physical") : fallbackPhysical),
     [data]
@@ -84,6 +87,7 @@ const ServicesSection = () => {
           <p className="text-primary text-sm font-semibold uppercase tracking-wider mb-2">What We Offer</p>
           <h2 className="text-3xl md:text-5xl font-bold font-display">Our Services</h2>
           <p className="text-muted-foreground mt-3 max-w-xl mx-auto">End-to-end security solutions tailored to protect your business and home.</p>
+          <Button variant="outline" className="mt-5" onClick={() => setSurveyOpen(true)}>Book a site survey</Button>
         </div>
 
         {physical.length > 0 && (
@@ -112,6 +116,7 @@ const ServicesSection = () => {
           </div>
         )}
       </div>
+      <SiteSurveyDialog open={surveyOpen} onOpenChange={setSurveyOpen} />
     </section>
   );
 };

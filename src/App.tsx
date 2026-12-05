@@ -9,6 +9,7 @@ import About from "./pages/About";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
+import TrackOrder from "./pages/TrackOrder";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 const Admin = lazy(() => import("./pages/Admin"));
@@ -56,6 +57,7 @@ const App = () => (
           <Route path="/products" element={<Products />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/track-order" element={<TrackOrder />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/admin" element={<Admin />} />

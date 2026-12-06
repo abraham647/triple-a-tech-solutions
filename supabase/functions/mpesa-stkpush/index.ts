@@ -112,7 +112,7 @@ Deno.serve(async (req) => {
         payment_method: b.payment_method,
         status: "pending",
       })
-      .select("id")
+      .select("id, tracking_code")
       .single();
 
     if (orderErr || !order) {
@@ -153,7 +153,7 @@ Deno.serve(async (req) => {
         PartyB: shortcode,
         PhoneNumber: msisdn,
         CallBackURL: callbackUrl,
-        AccountReference: `TRIPLEA-${order.id.slice(0, 8)}`,
+        AccountReference: order.tracking_code,
         TransactionDesc: (isDeposit ? `Deposit ${b.product_name || "Order"}` : b.product_name || "Order").slice(0, 60),
       }),
     });
@@ -190,6 +190,7 @@ Deno.serve(async (req) => {
     return json({
       ok: true,
       order_id: order.id,
+      tracking_code: order.tracking_code,
       checkout_request_id: pushBody.CheckoutRequestID,
       message: "Payment prompt sent to your phone.",
     });

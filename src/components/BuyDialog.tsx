@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,7 +96,9 @@ const BuyDialog = ({ product, open, onClose, onOrdered }: Props) => {
     let elapsed = 0;
     pollRef.current = setInterval(async () => {
       elapsed += 4;
-      const { data, error } = await supabase.functions.invoke("order-status", { body: { order_id: orderId } });
+      const { data, error } = await supabase.functions.invoke("order-status", {
+        body: { order_id: orderId, customer_phone: form.customer_phone },
+      });
       if (!error && data?.status === "paid") {
         stopPolling();
         setReceipt(data.mpesa_receipt ?? null);
@@ -174,6 +177,7 @@ const BuyDialog = ({ product, open, onClose, onOrdered }: Props) => {
           payment_method: method,
           ...(isDeposit ? { charge_amount: deposit } : {}),
         });
+        setReference(data.tracking_code ?? data.order_id ?? null);
         setStage("waiting");
         startPolling(data.order_id);
       } else {
@@ -323,6 +327,8 @@ const BuyDialog = ({ product, open, onClose, onOrdered }: Props) => {
                 ? `${formatPrice(deposit)} deposit received${receipt ? ` — M-Pesa code ${receipt}` : ""}. You'll pay the balance of ${formatPrice(total - deposit)} when your order arrives.`
                 : `${formatPrice(total)} received${receipt ? ` — M-Pesa code ${receipt}` : ""}. Our team has been notified and will contact you about delivery.`}
             </p>
+            {reference && <p className="text-sm">Order reference: <span className="font-mono font-semibold text-primary">{reference}</span></p>}
+            {reference && <Button asChild variant="outline" className="rounded-xl"><Link to={`/track-order?order=${encodeURIComponent(reference)}`}>Track this order</Link></Button>}
             <Button onClick={onClose} className="rounded-xl">Done</Button>
           </div>
         )}
@@ -337,6 +343,7 @@ const BuyDialog = ({ product, open, onClose, onOrdered }: Props) => {
                 : `We've received your order of ${formatPrice(total)}. Our team will call you to confirm delivery, and you pay when it arrives.`}
             </p>
             {reference && <p className="text-sm">Your reference: <span className="font-display font-bold text-primary">{reference}</span></p>}
+            {reference && <Button asChild variant="outline" className="rounded-xl"><Link to={`/track-order?order=${encodeURIComponent(reference)}`}>Track this order</Link></Button>}
             <Button onClick={onClose} className="rounded-xl">Done</Button>
           </div>
         )}

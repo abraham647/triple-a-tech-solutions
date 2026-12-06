@@ -58,7 +58,7 @@ Deno.serve(async (req) => {
         payment_method: b.payment_method,
         status: "pending",
       })
-      .select("id")
+      .select("id, tracking_code")
       .single();
 
     if (error || !order) {
@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
       `NEW ORDER - ${LABEL[b.payment_method]}\n${b.product_name || "Product"} x${b.quantity}\nKES ${total}\n${b.customer_name.trim()} - ${b.customer_phone.trim()}`,
     ).catch(() => {});
 
-    return json({ order_id: order.id, reference: `TRIPLEA-${order.id.slice(0, 8).toUpperCase()}`, total });
+    return json({ order_id: order.id, tracking_code: order.tracking_code, reference: order.tracking_code, total });
   } catch (e) {
     console.error("create-order error:", e);
     return json({ error: "Unexpected error. Please try again." }, 500);

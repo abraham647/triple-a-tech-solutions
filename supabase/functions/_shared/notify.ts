@@ -1,18 +1,19 @@
-// Sends an SMS alert to the admin via the Twilio connector gateway.
+import { toE164 } from "./phone.ts";
+
+// Sends SMS through the configured Twilio connector gateway.
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/twilio";
 
-export async function sendAdminSms(body: string): Promise<{ ok: boolean; details?: string }> {
+async function sendSms(to: string, body: string): Promise<{ ok: boolean; details?: string }> {
   const lovableKey = Deno.env.get("LOVABLE_API_KEY");
   const twilioKey = Deno.env.get("TWILIO_API_KEY");
   const from = Deno.env.get("TWILIO_FROM_NUMBER");
-  const to = Deno.env.get("ADMIN_ALERT_PHONE");
 
   if (!lovableKey || !twilioKey || !from || !to) {
     console.error("SMS not configured", {
       lovableKey: !!lovableKey,
       twilioKey: !!twilioKey,
       from: !!from,
-      to: !!to,
+      recipient: !!to,
     });
     return { ok: false, details: "SMS not configured" };
   }
@@ -38,4 +39,19 @@ export async function sendAdminSms(body: string): Promise<{ ok: boolean; details
     console.error("Twilio SMS threw:", e);
     return { ok: false, details: String(e) };
   }
+}
+
+export async function sendAdminSms(body: string): Promise<{ ok: boolean; details?: string }> {
+  const to = Deno.env.get("ADMIN_ALERT_PHONE");
+  if (!to) {
+    console.error("SMS not configured", { recipient: false });
+    return { ok: false, details: "SMS not configured" };
+  }
+  return sendSms(to, body);
+}
+
+export async function sendCustomerSms(phone: string, body: string): Promise<{ ok: boolean; details?: string }> {
+  const to = toE164(phone);
+  if (!to) return { ok: false, details: "Invalid customer phone number" };
+  return sendSms(to, body);
 }

@@ -105,6 +105,196 @@ html {
   background: hsl(var(--muted-foreground));
 }
 
+.employee-badge-print {
+  display: none;
+}
+
+@page employee-badge-page {
+  size: 85.6mm 53.98mm;
+  margin: 0;
+}
+
+@media print {
+  body.printing-employee-badge,
+  body.printing-employee-badge * {
+    visibility: hidden !important;
+  }
+
+  body.printing-employee-badge #employee-badge-print,
+  body.printing-employee-badge #employee-badge-print * {
+    visibility: visible !important;
+  }
+
+  body.printing-employee-badge #employee-badge-print {
+    display: block !important;
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 85.6mm;
+    page: employee-badge-page;
+  }
+
+  body.printing-employee-badge .employee-badge-face {
+    display: flex;
+    width: 85.6mm;
+    height: 53.98mm;
+    overflow: hidden;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 0.3mm solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    background: hsl(var(--background));
+    font-family: Arial, sans-serif;
+    page: employee-badge-page;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-after: page;
+  }
+
+  body.printing-employee-badge .employee-badge-face:last-child {
+    break-after: auto;
+  }
+
+  body.printing-employee-badge .employee-badge-header {
+    display: flex;
+    min-height: 12mm;
+    align-items: center;
+    gap: 2mm;
+    padding: 2mm 3mm;
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+  }
+
+  body.printing-employee-badge .employee-badge-header img {
+    width: 8mm;
+    height: 8mm;
+    object-fit: contain;
+  }
+
+  body.printing-employee-badge .employee-badge-header strong,
+  body.printing-employee-badge .employee-badge-header span {
+    display: block;
+    line-height: 1.15;
+  }
+
+  body.printing-employee-badge .employee-badge-header strong {
+    font-size: 9pt;
+  }
+
+  body.printing-employee-badge .employee-badge-header span {
+    margin-top: 1mm;
+    font-size: 6pt;
+  }
+
+  body.printing-employee-badge .employee-badge-front-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4mm;
+    padding: 3mm;
+  }
+
+  body.printing-employee-badge .employee-badge-photo {
+    display: flex;
+    width: 20mm;
+    height: 25mm;
+    flex: 0 0 20mm;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 0.4mm solid hsl(var(--primary));
+    border-radius: 1mm;
+    background: hsl(var(--secondary));
+    color: hsl(var(--primary));
+    font-size: 18pt;
+    font-weight: 700;
+  }
+
+  body.printing-employee-badge .employee-badge-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  body.printing-employee-badge .employee-badge-identity {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1mm;
+  }
+
+  body.printing-employee-badge .employee-badge-identity strong {
+    overflow-wrap: anywhere;
+    font-size: 10pt;
+    line-height: 1.1;
+  }
+
+  body.printing-employee-badge .employee-badge-identity span,
+  body.printing-employee-badge .employee-badge-identity small {
+    overflow-wrap: anywhere;
+    font-size: 7pt;
+  }
+
+  body.printing-employee-badge .employee-badge-identity code {
+    margin-top: 1mm;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  body.printing-employee-badge .employee-badge-footer {
+    padding: 1.5mm 3mm;
+    border-top: 0.2mm solid hsl(var(--border));
+    color: hsl(var(--muted-foreground));
+    font-size: 5.5pt;
+    text-align: center;
+  }
+
+  body.printing-employee-badge .employee-badge-back-title {
+    padding: 3mm;
+    border-bottom: 0.2mm solid hsl(var(--border));
+    color: hsl(var(--primary));
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4mm;
+    padding: 2mm 3mm;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content svg {
+    width: 28mm;
+    height: 28mm;
+    flex: 0 0 28mm;
+    background: white;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1mm;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content strong {
+    overflow-wrap: anywhere;
+    font-size: 8pt;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content span,
+  body.printing-employee-badge .employee-badge-back-content small {
+    font-size: 6pt;
+    line-height: 1.2;
+  }
+
+  body.printing-employee-badge .employee-badge-back-content code {
+    font-size: 7pt;
+    font-weight: 700;
+  }
+}
+
 /* Animations */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }

@@ -15,12 +15,15 @@ import {
   Camera, Bell, KeyRound, ShieldCheck, Monitor, Globe, Network, Lock,
   Cpu, ShieldAlert, Search, Siren, KeySquare, Skull, Bug, FlaskConical,
   Clock, Award, Headphones, Phone, CheckCircle, AlertCircle, PauseCircle,
-  PlayCircle, FileText, User, Package, ShoppingCart, LayoutDashboard, TrendingUp
+  PlayCircle, FileText, User, Package, ShoppingCart, LayoutDashboard, TrendingUp,
+  CalendarDays
 } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import { openQuotationApp } from "@/lib/quotations";
 import { getEmployeeVerificationUrl } from "@/lib/employeeVerification";
+import { downloadCsv } from "@/lib/csv";
+import DownloadQuoteButton from "@/components/DownloadQuoteButton";
 
 // Icon map for dynamic icon selection
 const iconMap: Record<string, React.ElementType> = {
@@ -32,7 +35,7 @@ const iconMap: Record<string, React.ElementType> = {
 
 const iconNames = Object.keys(iconMap);
 
-type TabType = "overview" | "services" | "whyus" | "portfolio" | "testimonials" | "messages" | "employees" | "staff" | "users" | "profile" | "team" | "products" | "inquiries" | "orders" | "about";
+type TabType = "overview" | "services" | "whyus" | "portfolio" | "testimonials" | "product_reviews" | "surveys" | "messages" | "employees" | "staff" | "users" | "profile" | "team" | "products" | "inquiries" | "orders" | "about";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -55,6 +58,8 @@ const Admin = () => {
   const [productSearch, setProductSearch] = useState("");
   const [inquiries, setInquiries] = useState<any[]>([]);
   const [aboutSections, setAboutSections] = useState<any[]>([]);
+  const [siteSurveys, setSiteSurveys] = useState<any[]>([]);
+  const [productReviews, setProductReviews] = useState<any[]>([]);
 
   // Edit states
   const [editItem, setEditItem] = useState<any>(null);
@@ -106,7 +111,7 @@ const Admin = () => {
   const fetchAll = () => {
     fetchServices(); fetchWhyUs(); fetchPortfolio();
     fetchTestimonials(); fetchMessages(); fetchEmployees(); fetchUsers(); fetchTeam();
-    fetchProducts(); fetchInquiries(); fetchAboutSections(); fetchOrders();
+    fetchProducts(); fetchInquiries(); fetchAboutSections(); fetchOrders(); fetchSiteSurveys(); fetchProductReviews();
   };
 
 
@@ -121,14 +126,39 @@ const Admin = () => {
   const fetchProducts = async () => { const { data } = await supabase.from("products").select("*").order("display_order"); if (data) setProducts(data); };
   const fetchInquiries = async () => { const { data } = await supabase.from("product_inquiries").select("*").order("created_at", { ascending: false }); if (data) setInquiries(data); };
   const fetchOrders = async () => { const { data } = await supabase.from("orders").select("*").order("created_at", { ascending: false }); if (data) setOrders(data); };
+  const fetchSiteSurveys = async () => { const { data } = await supabase.from("site_survey_requests").select("*").order("created_at", { ascending: false }); if (data) setSiteSurveys(data); };
+  const fetchProductReviews = async () => { const { data } = await supabase.from("product_reviews").select("*").order("created_at", { ascending: false }); if (data) setProductReviews(data); };
   const updateOrderStatus = async (id: string, status: string) => {
+    const previous = orders.find(order => order.id === id);
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) { toast({ title: "Error", description: error.message, variant: "destructive" }); return; }
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
+    if (status === "dispatched" && previous?.status !== "dispatched") {
+      const { error: smsError } = await supabase.functions.invoke("notify-customer-order-status", { body: { order_id: id, status: "dispatched" } });
+      if (smsError) toast({ title: "Order updated", description: "The customer SMS could not be sent.", variant: "destructive" });
+    }
   };
   const deleteOrder = async (id: string) => { await supabase.from("orders").delete().eq("id", id); setOrders(prev => prev.filter(o => o.id !== id)); };
 
   const fetchAboutSections = async () => { const { data } = await supabase.from("about_sections").select("*").order("display_order"); if (data) setAboutSections(data); };
+
+  const updateSurvey = async (id: string, values: { status?: string; assigned_employee_id?: string | null }) => {
+    const { error } = await supabase.from("site_survey_requests").update(values).eq("id", id);
+    if (error) { toast({ title: "Could not update survey", description: error.message, variant: "destructive" }); return; }
+    setSiteSurveys(current => current.map(survey => survey.id === id ? { ...survey, ...values } : survey));
+  };
+
+  const setProductReviewApproval = async (id: string, is_approved: boolean) => {
+    const { error } = await supabase.from("product_reviews").update({ is_approved }).eq("id", id);
+    if (error) { toast({ title: "Could not update review", description: error.message, variant: "destructive" }); return; }
+    setProductReviews(current => current.map(review => review.id === id ? { ...review, is_approved } : review));
+  };
+
+  const deleteProductReview = async (id: string) => {
+    const { error } = await supabase.from("product_reviews").delete().eq("id", id);
+    if (error) { toast({ title: "Could not delete review", description: error.message, variant: "destructive" }); return; }
+    setProductReviews(current => current.filter(review => review.id !== id));
+  };
 
   const saveAboutSection = async (item: any) => {
     const payload = { section_type: item.section_type || "info", title: item.title, content: item.content, image_url: item.image_url, display_order: item.display_order || 0, is_visible: item.is_visible ?? true };
